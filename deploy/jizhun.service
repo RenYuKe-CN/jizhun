@@ -1,0 +1,21 @@
+[Unit]
+Description=Jizhun FundScope API
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=__DEPLOY_USER__
+Group=__DEPLOY_USER__
+WorkingDirectory=__APP_DIR__
+EnvironmentFile=/etc/jizhun.env
+ExecStart=__NODE_BIN__ server/index.mjs
+Restart=always
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=full
+ReadWritePaths=/var/lib/jizhun
+
+[Install]
+WantedBy=multi-user.target
